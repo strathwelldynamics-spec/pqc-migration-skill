@@ -115,5 +115,19 @@ class TestGraphAndRisk(unittest.TestCase):
         self.assertNotIn('click x "', rendered)
 
 
+    def test_tls_pinning_and_tls_groups_pq_urgency_labels(self):
+        """Issue #361: these rules must not carry the confidentiality_hndl urgency."""
+        pinning = {"rule": "tls-pinning", "category": "encryption", "severity": "MEDIUM",
+                   "confidence": "high", "path_type": "src", "file": "app.conf", "line": 1}
+        groups = {"rule": "tls-groups-pq", "category": "key-exchange", "severity": "MEDIUM",
+                  "confidence": "high", "path_type": "src", "file": "nginx.conf", "line": 4}
+        s_pin = graph.score_finding(pinning)
+        s_grp = graph.score_finding(groups)
+        self.assertEqual(s_pin["urgency"], "ca_rotation_review")
+        self.assertNotEqual(s_pin["urgency"], "confidentiality_hndl")
+        self.assertEqual(s_grp["urgency"], "pqc_ready")
+        self.assertNotEqual(s_grp["urgency"], "confidentiality_hndl")
+        self.assertEqual(s_grp["bucket"], "SKIPPED")
+
 if __name__ == "__main__":
     unittest.main()
