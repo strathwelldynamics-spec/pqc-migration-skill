@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## v1.0.1 (2026-12-29)
+- **PyPI packaging (`pyproject.toml`, `pqc_migration_cli/`, `.github/workflows/publish-pypi.yml`)**:
+  - Add zero-dependency PyPI packaging for `pqc-migration-skill` (`uvx` / `pipx`), CLI router (`pqc-migration-skill scan|tls|install|selftest` + `pqc-scan`, `pqc-check-tls`, `pqc-install`, `pqc-selftest`), OIDC Trusted Publishing workflow on `v*` tags, and `tests/test_packaging.py` version-sync checks (`#375`).
+- **Scanner & AST correctness (`scan_repo.py`, `ast_python.py`, `cbom.py`)**:
+  - Fix `#329`, `#332`, `#330`, `#331`: harden `PQ_SUPPRESS`, comment stripping, block boundaries, `ast_python` alias scoping/error handling, `--diff` subdirectory path resolution, and baseline fingerprinting (`#347`, `#354`).
+  - Add Python backend (`requirements*.in`, `packages.config`, TLS 1.3 disable flags) and KMP/React Native (`libs.versions.toml`, `<trust-anchors>`, `URLSessionDelegate`) rules (`#344`, `#345`).
+  - Eliminate `traefik-helm` schema/CRD prose false positives (`#342`), Go algorithm display map / CLI usage false positives (`#348`), and detect Go `rsa.DecryptPKCS1v15` (`#343`), Ruby `OpenSSL::Digest` sign/verify (`#370`), and .NET `ECDiffieHellmanCng`/`ECDiffieHellmanOpenSsl` (`#316`).
+  - Tighten `cbom.py` `pqc_ready` checks and lockfile parsing (`#346`).
+- **Security & reliability**:
+  - Redact cloud keys and URL credentials (`#355`, `#356`, `#371`), harden `.pqcignore`/junctions/dedupe/YAML/Go PQ/AST/`check_report` (`#360`), handle `OSError` in `--*-out` writers (`#351`), and handle report validator help flags (`#350`).
+- **Performance, CI & docs**:
+  - Trim `references/replacements.md` token cost by 37% (`#353`), fix `pr-guards` false failures and trim Windows `lstat`/comment overhead (`#368`), and polish `README.md` (`#373`).
+  - Bump version to `1.0.1` across `pyproject.toml`, `pqc_migration_cli/__init__.py`, `SKILL.md`, `scan_repo.py`, `cbom.py`, and `graph.py`.
 
 ## v1.0.0 (2026-12-26)
 - **Chat recall & release readiness (`SKILL.md`, `scan_repo.py`)**:
