@@ -114,6 +114,17 @@ class TestGraphAndRisk(unittest.TestCase):
         self.assertEqual(len(rendered.splitlines()), 4)
         self.assertNotIn('click x "', rendered)
 
+    def test_mermaid_escapes_directive_and_delimiter_chars(self):
+        rendered = graph.render_mermaid({
+            "nodes": [{"id": "file:a%%{init:{}}%%.py", "label": "a%%{init:{}}%%;b#c.py"}],
+            "edges": [],
+        })
+        self.assertNotIn("%%", rendered)
+        self.assertNotIn("%%{", rendered)
+        self.assertNotIn("{init:", rendered)
+        self.assertNotIn("a%%", rendered)
+        self.assertIn("&#37;&#37;&#123;init:&#123;&#125;&#125;&#37;&#37;&#59;b&#35;c.py", rendered)
+
 
     def test_tls_pinning_and_tls_groups_pq_urgency_labels(self):
         """Issue #361: these rules must not carry the confidentiality_hndl urgency."""
